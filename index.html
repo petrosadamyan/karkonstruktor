@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Карконструктор</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="brand">Карконструктор<small>соберите свою машину шаг за шагом</small></div>
+  <nav class="tabs" aria-label="Разделы">
+    <button type="button" class="tab" id="tab-build" data-act="view" data-v="build" aria-selected="true">Конструктор</button>
+    <button type="button" class="tab" id="tab-fav" data-act="view" data-v="fav" aria-selected="false">Избранное<b id="favCount">0</b></button>
+  </nav>
+</header>
+
+<main class="view layout" id="view-build">
+  <div class="leftcol">
+    <div class="carsticky">
+      <div class="carcard">
+        <div class="blueprint" id="car"></div>
+        <button type="button" class="favbtn" id="favBtn" data-act="fav" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9 6.8 19.7l1-5.9L3.5 9.7l5.9-.8z" stroke-linejoin="round"/></svg><span>В избранное</span>
+        </button>
+        <ul class="legend" id="legend" hidden></ul>
+        <div class="quick"><span class="badge" id="cls">—</span><span class="qtxt" id="quick"></span><span class="price" id="price">—</span></div>
+      </div>
+    </div>
+    <div class="cartools">
+      <button type="button" class="btn" id="goBtn" data-act="go" aria-pressed="true">Остановить</button>
+      <button type="button" class="btn" id="xrayBtn" data-act="xray" aria-pressed="false">Схема привода</button>
+      <button type="button" class="btn" data-act="random">Случайная сборка</button>
+      <button type="button" class="btn" data-act="reset">Сбросить</button>
+    </div>
+    <div class="headline"><div><h1 id="carName">—</h1><p id="carSub"></p></div><span class="badge alt">Индекс <span id="score">0</span>/100</span></div>
+    <div class="statblock">
+      <div class="stats" id="stats"></div>
+      <div class="panel"><h3>Разгон, км/ч по секундам</h3><div id="curve"></div></div>
+      <div class="panel taxp"><div class="taxh"><h3>Транспортный налог в год</h3><select id="taxRegion" aria-label="Регион для расчёта налога"><option value="moscow">Москва</option><option value="rf">Базовые ставки НК РФ</option></select></div><div id="taxBox"></div></div>
+      <div class="panel"><h3>Что стоит учесть</h3><ul class="notes" id="notes"></ul></div>
+    </div>
+  </div>
+
+  <section class="wizard" aria-label="Сборка машины">
+    <div class="wprog">
+      <div class="wprow"><strong id="wpStep">Шаг 1 из 9</strong><span id="wpLeft">Осталось заполнить: 9</span></div>
+      <div class="wpbar" role="progressbar" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0" id="wpBar"><u id="wpFill"></u></div>
+    </div>
+    <nav class="stepper" id="stepper" aria-label="Шаги сборки"></nav>
+    <div class="wbody" id="wbody">
+      <section class="step" data-step="0"><h2>Кузов</h2><p class="hint">Влияет на массу, аэродинамику, объём бака и размер колёс.</p><div class="chips" id="o-body"></div>
+        <h3 class="sub">Материал кузова</h3><div class="chips" id="o-mat"></div></section>
+
+      <section class="step" data-step="1" hidden><h2>Цвет и крыша</h2><p class="hint">Выберите цвет из палитры или задайте свой, затем добавьте то, что ставят на крышу.</p>
+        <div class="swatches"><div class="swatches" id="o-color"></div><label class="cpick">Свой цвет<input type="color" id="customColor" value="#3A4046"></label></div><p class="colorname" id="colorName"></p>
+        <h3 class="sub">Крыша</h3><div class="chips" id="o-roof"></div></section>
+
+      <section class="step" data-step="2" hidden><h2>Силовая установка</h2><p class="hint">Тип определяет, какие двигатели, коробки и приводы будут доступны дальше.</p><div class="chips" id="o-pt"></div></section>
+
+      <section class="step" data-step="3" hidden><h2>Двигатель <span id="engSel"></span></h2><p class="hint" id="engHint"></p>
+        <div class="engtools"><input type="search" id="engSearch" placeholder="Поиск: V8, турбо, 2.0…" aria-label="Поиск двигателя">
+          <select id="engSort" aria-label="Сортировка"><option value="sub">По группам</option><option value="hp">Мощнее сверху</option><option value="hpa">Слабее сверху</option><option value="nm">По моменту</option><option value="cons">Экономичнее сверху</option><option value="price">Дешевле сверху</option></select></div>
+        <p class="engcount" id="engCount"></p><p class="empty" id="motorNote" hidden></p>
+        <div class="englist" id="engList"></div>
+        <div id="batBox" hidden><h3 class="sub">Ёмкость батареи</h3><div class="chips" id="o-kwh"></div><h3 class="sub">Тип батареи</h3><div class="chips" id="o-chem"></div></div>
+        <div id="fuelBox" hidden><h3 class="sub" id="fuelT">Топливный бак</h3><div class="chips" id="o-tank"></div></div>
+        <div id="gasBox" hidden><h3 class="sub">Газовые баллоны</h3><div class="chips" id="o-gasv"></div></div>
+        <div id="h2Box" hidden><h3 class="sub">Водородные баки</h3><div class="chips" id="o-h2"></div></div>
+        <div id="pbBox" hidden><h3 class="sub">Тяговая батарея</h3><div class="chips" id="o-pb"></div></div>
+        <div id="hbBox" hidden><h3 class="sub">Батарея гибрида</h3><div class="chips" id="o-hb"></div></div></section>
+
+      <section class="step" data-step="4" hidden><h2>Передача мощности</h2><p class="hint">Сначала выберите тип коробки, потом количество ступеней. Коробка должна выдерживать момент двигателя.</p><h3 class="sub">Тип коробки</h3><div class="chips" id="o-trtype"></div><h3 class="sub" id="trGearsT">Количество ступеней</h3><div class="chips" id="o-tr"></div></section>
+      <section class="step" data-step="5" hidden><h2>Тип привода</h2><p class="hint">Меняет разгон, расход и массу. У электромобиля полный привод означает два мотора.</p><div class="chips" id="o-drive"></div></section>
+
+      <section class="step" data-step="6" hidden><h2>Колёса и диски</h2><p class="hint">Диаметр в дюймах зависит от кузова. Рисунок и цвет дисков видны на макете.</p><div class="chips" id="o-wheel"></div>
+        <h3 class="sub">Диски</h3><div class="chips rims" id="o-rim"></div>
+        <h3 class="sub">Цвет дисков</h3><div class="swatches" id="o-rimc"></div><p class="colorname" id="rimName"></p>
+        <h3 class="sub">Шины</h3><div class="chips" id="o-tire"></div></section>
+
+      <section class="step" data-step="7" hidden><h2>Тормоза</h2><p class="hint">Диски должны справляться с мощностью, иначе тормоза перегреваются.</p><div class="chips" id="o-brake"></div>
+        <h3 class="sub">Антиблокировочная система</h3><div class="chips" id="o-abs"></div></section>
+      <section class="step" data-step="8" hidden><h2>Аэродинамика</h2><p class="hint">Прижимная сила улучшает торможение и повороты, но увеличивает сопротивление.</p><div class="chips" id="o-aero"></div></section>
+
+      <section class="step" data-step="9" hidden><h2>Итог сборки</h2><p class="hint" id="sumHint"></p><dl class="sumlist" id="sumList"></dl></section>
+    </div>
+    <div class="wnav">
+      <button type="button" class="btn" id="btnPrev" data-act="prev">Назад</button>
+      <button type="button" class="btn primary" id="btnNext" data-act="next">Далее</button>
+    </div>
+  </section>
+</main>
+
+<main class="view" id="view-fav" hidden>
+  <h2 class="vt">Избранное</h2>
+  <div class="favtools" id="favTools" hidden>
+    <select id="favSort" aria-label="Сортировка избранного"><option value="new">Сначала новые</option><option value="hp">По мощности</option><option value="t100">По разгону</option><option value="price">По цене</option></select>
+    <button type="button" class="btn" data-act="clearfav">Очистить всё</button>
+  </div>
+  <div class="favgrid" id="favList"></div>
+</main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
