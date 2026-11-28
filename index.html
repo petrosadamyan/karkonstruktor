@@ -39,7 +39,8 @@
     <div class="statblock">
       <div class="stats" id="stats"></div>
       <div class="panel"><h3>Разгон, км/ч по секундам</h3><div id="curve"></div></div>
-      <div class="panel taxp"><div class="taxh"><h3>Транспортный налог в год</h3><select id="taxRegion" aria-label="Регион для расчёта налога"><option value="moscow">Москва</option><option value="rf">Базовые ставки НК РФ</option></select></div><div id="taxBox"></div></div>
+      <div class="panel taxp"><div class="taxh"><h3>Транспортный налог в год</h3><span class="region">Москва</span></div><div id="taxBox"></div></div>
+      <div class="panel licp"><h3>Категория прав</h3><div id="licBox"></div></div>
       <div class="panel"><h3>Что стоит учесть</h3><ul class="notes" id="notes"></ul></div>
     </div>
   </div>
@@ -51,12 +52,13 @@
     </div>
     <nav class="stepper" id="stepper" aria-label="Шаги сборки"></nav>
     <div class="wbody" id="wbody">
-      <section class="step" data-step="0"><h2>Кузов</h2><p class="hint">Влияет на массу, аэродинамику, объём бака и размер колёс.</p><div class="chips" id="o-body"></div>
-        <h3 class="sub">Материал кузова</h3><div class="chips" id="o-mat"></div></section>
+      <section class="step" data-step="0"><h2>Транспорт и кузов</h2><p class="hint" id="s0Hint">Сначала выберите вид транспорта, затем кузов. Он влияет на массу, аэродинамику, объём бака и размер колёс.</p><h3 class="sub">Вид транспорта</h3><div class="chips" id="o-kind"></div>
+        <h3 class="sub" id="bodyT">Кузов</h3><div class="chips" id="o-body"></div>
+        <h3 class="sub" id="matT">Материал кузова</h3><div class="chips" id="o-mat"></div></section>
 
-      <section class="step" data-step="1" hidden><h2>Цвет и крыша</h2><p class="hint">Выберите цвет из палитры или задайте свой, затем добавьте то, что ставят на крышу.</p>
+      <section class="step" data-step="1" hidden><h2 id="s1T">Цвет и крыша</h2><p class="hint" id="s1Hint">Выберите цвет из палитры или задайте свой, затем добавьте то, что ставят на крышу.</p>
         <div class="swatches"><div class="swatches" id="o-color"></div><label class="cpick">Свой цвет<input type="color" id="customColor" value="#3A4046"></label></div><p class="colorname" id="colorName"></p>
-        <h3 class="sub">Крыша</h3><div class="chips" id="o-roof"></div></section>
+        <h3 class="sub" id="roofT">Крыша</h3><div class="chips" id="o-roof"></div></section>
 
       <section class="step" data-step="2" hidden><h2>Силовая установка</h2><p class="hint">Тип определяет, какие двигатели, коробки и приводы будут доступны дальше.</p><div class="chips" id="o-pt"></div></section>
 
@@ -73,7 +75,7 @@
         <div id="hbBox" hidden><h3 class="sub">Батарея гибрида</h3><div class="chips" id="o-hb"></div></div></section>
 
       <section class="step" data-step="4" hidden><h2>Передача мощности</h2><p class="hint">Сначала выберите тип коробки, потом количество ступеней. Коробка должна выдерживать момент двигателя.</p><h3 class="sub">Тип коробки</h3><div class="chips" id="o-trtype"></div><h3 class="sub" id="trGearsT">Количество ступеней</h3><div class="chips" id="o-tr"></div></section>
-      <section class="step" data-step="5" hidden><h2>Тип привода</h2><p class="hint">Меняет разгон, расход и массу. У электромобиля полный привод означает два мотора.</p><div class="chips" id="o-drive"></div></section>
+      <section class="step" data-step="5" hidden><h2 id="s5T">Тип привода</h2><p class="hint" id="s5Hint">Меняет разгон, расход и массу. У электромобиля полный привод означает два мотора.</p><div class="chips" id="o-drive"></div></section>
 
       <section class="step" data-step="6" hidden><h2>Колёса и диски</h2><p class="hint">Диаметр в дюймах зависит от кузова. Рисунок и цвет дисков видны на макете.</p><div class="chips" id="o-wheel"></div>
         <h3 class="sub">Диски</h3><div class="chips rims" id="o-rim"></div>
@@ -82,7 +84,7 @@
 
       <section class="step" data-step="7" hidden><h2>Тормоза</h2><p class="hint">Диски должны справляться с мощностью, иначе тормоза перегреваются.</p><div class="chips" id="o-brake"></div>
         <h3 class="sub">Антиблокировочная система</h3><div class="chips" id="o-abs"></div></section>
-      <section class="step" data-step="8" hidden><h2>Аэродинамика</h2><p class="hint">Прижимная сила улучшает торможение и повороты, но увеличивает сопротивление.</p><div class="chips" id="o-aero"></div></section>
+      <section class="step" data-step="8" hidden><h2 id="s8T">Аэродинамика</h2><p class="hint" id="s8Hint">Прижимная сила улучшает торможение и повороты, но увеличивает сопротивление.</p><div class="chips" id="o-aero"></div></section>
 
       <section class="step" data-step="9" hidden><h2>Итог сборки</h2><p class="hint" id="sumHint"></p><dl class="sumlist" id="sumList"></dl></section>
     </div>
@@ -102,7 +104,6 @@
   <div class="favgrid" id="favList"></div>
 </main>
 </div>
-
 <script src="script.js"></script>
 </body>
 </html>
