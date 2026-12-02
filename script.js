@@ -254,10 +254,6 @@ const RIMC = [
  {id:'gold',name:'Золото',c:'#D4A94A'},{id:'bronze',name:'Бронза',c:'#9A6A3C'},{id:'red',name:'Красный',c:'#C7222E'},
  {id:'blue',name:'Синий',c:'#2A58C9'},{id:'white',name:'Белый',c:'#F2F3F5'}
 ];
-const ABS = [
- {id:'on',name:'С ABS',sub:'Колёса не блокируются при торможении',kg:3,price:30},
- {id:'off',name:'Без ABS',sub:'Проще и дешевле, тормозной путь длиннее',kg:0,price:0}
-];
 /* ёмкость топлива и батарей */
 const TANKS = [35,45,55,65,75,90,110,140];
 const GASV = [15,20,25,30,40,50];
@@ -268,6 +264,7 @@ const nearest = (arr, v) => arr.reduce((a, b) => Math.abs(b - v) < Math.abs(a - 
 /* транспортный налог: Москва, электромобили освобождены (ставки по видам транспорта в data2.js) */
 const TAX = {moscow:{name:'Москва, 2026', evFree:true, note:'Ставки по закону города Москвы от 09.07.2008 № 33. Электромобили в Москве освобождены от налога до конца 2029 года.'}};
 
+
 /* ===== ГРУЗОВИКИ И МОТОЦИКЛЫ ===== */
 const ALLK = ['car', 'truck', 'moto'];
 ENG.forEach(e => { e.kind = 'car'; });
@@ -275,8 +272,8 @@ BODY.forEach(b => { b.kind = 'car'; });
 BODY.find(b => b.id === 'pickup').gvw = 3100;
 const KINDS = [
  {id:'car',name:'Легковые',sub:'Седан, внедорожник, спорткар', body:'sedan'},
- {id:'truck',name:'Грузовые',sub:'Газели, фургоны, самосвалы, тягачи', body:'gaz'},
- {id:'moto',name:'Мотоциклы',sub:'Мопеды, эндуро, спорт, круизеры', body:'naked'}
+ {id:'truck',name:'Грузовые',sub:'Газели, фургоны, самосвалы', body:'gaz'},
+ {id:'moto',name:'Мотоциклы',sub:'Мопеды, эндуро, круизеры', body:'naked'}
 ];
 /* ecls — допустимые классы двигателей, hpr — диапазон мощности, gvw — разрешённая полная масса, vlim — ограничитель, nw0 — число колёс, drv — привод по умолчанию, wd — колёса по умолчанию */
 BODY.push(
@@ -284,22 +281,19 @@ BODY.push(
  {id:'gazvan',kind:'truck',name:'Газель, фургон',sub:'Закрытый кузов, около 1,3 т',mass:1700,cda:1.25,tank:70,seats:3,price:1850,ride:0,bay:320,w:[16,18],wd:16,gvw:3500,vlim:130,mref:2800,ecls:[1,1],ms:.4,misc:95,kwh:100,nw0:4,drv:'t42'},
  {id:'lcv5',kind:'truck',name:'Малотоннажный 3–5 т',sub:'Бортовой, до 5 т',mass:2500,cda:1.9,tank:100,seats:3,price:3200,ride:0,bay:560,w:[16,19],wd:17,gvw:7500,vlim:110,mref:5500,ecls:[1,2],ms:.3,misc:120,kwh:150,nw0:4,drv:'t42'},
  {id:'truck10',kind:'truck',name:'Фургон 10 т',sub:'Изотермический, до 10 т',mass:4600,cda:2.4,tank:200,seats:3,price:6500,ride:0,bay:1100,w:[17,22],wd:19,gvw:16000,vlim:100,mref:11000,ecls:[2,3],ms:.25,misc:160,kwh:300,nw0:4,drv:'t42'},
- {id:'dump',kind:'truck',name:'Самосвал',sub:'Карьерный, до 16 т',mass:8500,cda:2.2,tank:300,seats:3,price:9000,ride:0,bay:1100,w:[18,22],wd:20,gvw:26000,vlim:90,mref:17000,ecls:[3,4],ms:.2,misc:180,kwh:300,nw0:4,drv:'t64'},
- {id:'tractor',kind:'truck',name:'Седельный тягач',sub:'С полуприцепом, до 26 т',mass:11300,cda:3.4,tank:400,seats:2,price:13000,ride:0,bay:1800,w:[19,22],wd:22,gvw:40000,vlim:90,mref:26000,ecls:[3,4],ms:.2,misc:200,kwh:400,nw0:8,drv:'t42'},
+ {id:'dump',kind:'truck',name:'Самосвал',sub:'Карьерный, до 16 т',mass:8500,cda:2.2,tank:300,seats:3,price:9000,ride:0,bay:1100,w:[18,19],wd:19,gvw:26000,vlim:90,mref:17000,ecls:[3,4],ms:.2,misc:180,kwh:300,nw0:4,drv:'t64'},
 
  {id:'moped',kind:'moto',name:'Мопед',sub:'До 50 см³, до 50 км/ч',mass:50,cda:.34,tank:5,seats:1,price:55,ride:0,bay:30,w:[10,14],wd:12,hpr:[0,6],mref:150,crew:80,misc:6,kwh:1.5,nw0:2,drv:'belt'},
  {id:'scooter',kind:'moto',name:'Скутер',sub:'Вариатор, подножка',mass:70,cda:.38,tank:8,seats:2,price:110,ride:0,bay:70,w:[12,16],wd:14,hpr:[0,60],mref:200,crew:80,misc:10,kwh:3,nw0:2,drv:'belt'},
  {id:'naked',kind:'moto',name:'Классик / нейкед',sub:'Без обтекателей',mass:85,cda:.4,tank:14,seats:2,price:450,ride:0,bay:130,w:[16,19],wd:17,hpr:[10,150],mref:230,crew:80,misc:12,kwh:5,nw0:2,drv:'chain'},
  {id:'enduro',kind:'moto',name:'Эндуро',sub:'Внедорожный мотоцикл',mass:72,cda:.45,tank:10,seats:2,price:330,ride:0,bay:100,w:[17,21],wd:21,hpr:[10,100],mref:190,crew:80,misc:10,kwh:5,nw0:2,drv:'chain'},
- {id:'sport',kind:'moto',name:'Спортбайк',sub:'Полный обтекатель',mass:80,cda:.3,tank:16,seats:2,price:650,ride:0,bay:130,w:[17,17],wd:17,hpr:[20,260],mref:210,crew:80,misc:12,kwh:8,nw0:2,drv:'chain'},
  {id:'cruiser',kind:'moto',name:'Круизер',sub:'Низкая посадка, V-образный',mass:125,cda:.5,tank:16,seats:2,price:700,ride:0,bay:160,w:[15,18],wd:16,hpr:[20,150],mref:300,crew:80,misc:16,kwh:8,nw0:2,drv:'belt'},
  {id:'touring',kind:'moto',name:'Турист',sub:'Для дальних поездок',mass:160,cda:.42,tank:20,seats:2,price:900,ride:0,bay:200,w:[16,19],wd:17,hpr:[45,170],mref:380,crew:80,misc:22,kwh:12,nw0:2,drv:'shaft'},
  {id:'trike',kind:'moto',name:'Трицикл',sub:'Три колеса, категория B1',mass:260,cda:.75,tank:20,seats:2,price:1200,ride:0,bay:220,w:[14,17],wd:15,hpr:[30,150],mref:420,crew:80,misc:24,kwh:12,nw0:3,drv:'shaft'},
- {id:'quad',kind:'moto',name:'Квадроцикл',sub:'Четыре колеса, категория B1',mass:180,cda:.8,tank:14,seats:2,price:400,ride:0,bay:120,w:[10,14],wd:12,hpr:[8,80],mref:330,crew:90,misc:20,kwh:8,nw0:4,drv:'shaft'}
 );
 
-const BODY_DEF = {gaz:[150,'tm5'], gazvan:[150,'tm5'], lcv5:[190,'tm6'], truck10:[250,'tm9'], dump:[330,'tm12'], tractor:[460,'tr12'],
- moped:[4,'mc1'], scooter:[12,'mc1'], naked:[55,'mm6'], enduro:[45,'mm5'], sport:[150,'mm6'], cruiser:[70,'mm5'], touring:[100,'mm6'], trike:[90,'mm5'], quad:[30,'mm5']};
+const BODY_DEF = {gaz:[150,'tm5'], gazvan:[150,'tm5'], lcv5:[190,'tm6'], truck10:[250,'tm9'], dump:[330,'tm12'], 
+ moped:[4,'mc1'], scooter:[12,'mc1'], naked:[55,'mm6'], enduro:[45,'mm5'], cruiser:[70,'mm5'], touring:[100,'mm6'], trike:[90,'mm5']};
 for (const id in BODY_DEF) { const b = BODY.find(x => x.id === id); b.hp0 = BODY_DEF[id][0]; b.tr = BODY_DEF[id][1]; }
 
 /* двигатели: kind → тип → [группа, класс, строки] */
@@ -331,7 +325,7 @@ fcev:[
 ['Топливный элемент (лёгкие)',1,['FC 100 LCV|136|300|250|1.2|5500','FC 160 LCV|218|400|300|1.4|8000']],
 ['Топливный элемент (средние)',2,['FC 250 Truck|340|900|420|6.0|12000']],
 ['Топливный элемент (тяжёлые)',3,['FC 300 Heavy|408|1200|500|8.0|16000']],
-['Топливный элемент (магистральные)',4,['FC 400 Tractor|544|1500|600|9.5|23000']]
+['Топливный элемент (магистральные)',4,['FC 400 Heavy|544|1500|600|9.5|23000']]
 ]
 },
 moto:{
@@ -359,7 +353,7 @@ for (const kind in RAW3) for (const pt in RAW3[kind]) { let i = 0; RAW3[kind][pt
 })); }
 
 /* оси грузовиков и ёмкости накопителей по видам транспорта */
-const TANK_BY = {car:TANKS, truck:[60,80,100,150,200,300,400,600], moto:[4,6,8,10,13,16,20,25]};
+const TANK_BY = {car:TANKS, truck:[60,80,100,150,200,300,400], moto:[4,6,8,10,13,16,20,25]};
 const GASV_BY = {car:GASV, truck:[40,60,90,120,160,220]};
 const H2_BY = {car:H2S, truck:[10,20,30,40,60,80]};
 const BATT_BY = {car:BATT_KWH, truck:[60,100,150,200,300,400,500,600], moto:[1.5,3,5,8,12,16,20]};
@@ -404,7 +398,7 @@ const ALL_T = ['ice','diesel','gas','bev','fcev'];
 DRV.push(
  {id:'t42',kinds:['truck'],name:'Задний, 4×2',sub:'Одна ведущая ось',eff:.96,kg:40,price:0,tmin:5,cons:1.0,pts:ALL_T},
  {id:'t44',kinds:['truck'],name:'Полный, 4×4',sub:'Обе оси ведущие, бездорожье',eff:.93,kg:220,price:700,tmin:4,cons:1.1,pts:ALL_T},
- {id:'t64',kinds:['truck'],name:'6×4, две ведущие оси',sub:'Тандем сзади, тяжёлые грузы',eff:.92,kg:450,price:1500,tmin:4.5,cons:1.06,pts:ALL_T,bodies:['truck10','dump','tractor']},
+ {id:'t64',kinds:['truck'],name:'6×4, две ведущие оси',sub:'Тандем сзади, тяжёлые грузы',eff:.92,kg:450,price:1500,tmin:4.5,cons:1.06,pts:ALL_T,bodies:['truck10','dump']},
  {id:'chain',kinds:['moto'],name:'Цепь',sub:'Лёгкая и дешёвая',eff:.95,kg:4,price:0,tmin:2.8,cons:1.0,pts:['ice','bev']},
  {id:'belt',kinds:['moto'],name:'Ремень',sub:'Тихий и чистый',eff:.94,kg:5,price:20,tmin:3.0,cons:.99,pts:['ice','bev']},
  {id:'shaft',kinds:['moto'],name:'Кардан',sub:'Не требует ухода',eff:.92,kg:12,price:40,tmin:3.2,cons:1.03,pts:['ice','bev']},
@@ -445,7 +439,6 @@ AERO.push(
  {id:'m_wind',kinds:['moto'],name:'Ветровое стекло',sub:'Небольшая защита',cda:.92,grip:1,kg:2,price:15},
  {id:'m_half',kinds:['moto'],name:'Полуобтекатель',sub:'Защита от ветра',cda:.85,grip:1,kg:5,price:40},
  {id:'m_full',kinds:['moto'],name:'Полный обтекатель',sub:'Меньше сопротивление',cda:.74,grip:1.03,kg:9,price:90},
- {id:'m_race',kinds:['moto'],name:'Гоночный обтекатель',sub:'Максимальный прижим',cda:.66,grip:1.06,kg:7,price:180}
 );
 ROOF.forEach(r => { r.kinds = ['car']; });
 ROOF.find(r => r.id === 'none').kinds = ALLK;
@@ -459,7 +452,6 @@ ROOF.push(
  {id:'mt_full',kinds:['moto'],name:'Кофры и багажник',sub:'Полный комплект',kg:15,cda:1.1,price:60}
 );
 MAT.forEach(m => { m.kinds = m.id === 'carbon' ? ['car', 'moto'] : ALLK; });
-ABS.forEach(a => { a.kinds = ALLK; });
 const RIM_K = {truck:['stamp','cast10','cast5','forged'], moto:['cast5','cast10','twin','mesh','star','forged','wire']};
 RIM.forEach(r => { r.kinds = ['car'].concat(RIM_K.truck.includes(r.id) ? ['truck'] : [], RIM_K.moto.includes(r.id) ? ['moto'] : []); });
 
@@ -469,6 +461,14 @@ const TAXM = {
  truck:{label:'Грузовые автомобили', br:[[100,19],[150,32],[200,46],[250,65],[Infinity,85]]},
  moto:{label:'Мотоциклы и мотороллеры', br:[[20,9],[35,19],[Infinity,50]]}
 };
+
+/* убираем двигатели, которые не подходят ни одному оставшемуся кузову */
+for (let i = ENG.length - 1; i >= 0; i--) {
+  const e = ENG[i];
+  const ok = BODY.some(b => b.kind === e.kind && (!b.ecls || (e.cls >= b.ecls[0] && e.cls <= b.ecls[1])) && (!b.hpr || (e.hp >= b.hpr[0] && e.hp <= b.hpr[1])));
+  if (!ok) { delete ENGBY[e.id]; ENG.splice(i, 1); }
+}
+
 /* ===== ЛОГИКА СОВМЕСТИМОСТИ И РАСЧЁТ ===== */
 const G = 9.81;
 const by = (arr, id) => arr.find(x => x.id === id);
@@ -573,7 +573,6 @@ function fix(s) {
   if (!by(RIM, s.rim) || !okKind(by(RIM, s.rim), k)) s.rim = 'cast10';
   if (!by(RIMC, s.rimc)) s.rimc = 'silver';
   if (!by(BRAKE, s.brake) || !okKind(by(BRAKE, s.brake), k)) s.brake = D.brake;
-  if (!by(ABS, s.abs)) s.abs = 'on';
   if (!by(AERO, s.aero) || !okKind(by(AERO, s.aero), k)) s.aero = 'std';
   if (!by(MAT, s.mat) || !okKind(by(MAT, s.mat), k)) s.mat = 'steel';
   if (!by(ROOF, s.roof) || roofBlock(by(ROOF, s.roof), s)) s.roof = 'none';
@@ -603,7 +602,7 @@ function wheelMass(b, s) {
 function compute(s) {
   const b = by(BODY, s.body), k = b.kind, mat = by(MAT, s.mat), e = ENGBY[s.eng], tr = by(TR, s.tr);
   const tire = by(TIRE, s.tire), br = by(BRAKE, s.brake), aero = by(AERO, s.aero), pt = s.pt;
-  const roof = by(ROOF, s.roof), rim = by(RIM, s.rim), abs = by(ABS, s.abs);
+  const roof = by(ROOF, s.roof), rim = by(RIM, s.rim);
   let dr = by(DRV, s.drive);
   const isEV = pt === 'bev', nm = motorsOf(s);
   if (isEV && dr.ev) dr = Object.assign({}, dr, dr.ev);
@@ -617,7 +616,7 @@ function compute(s) {
   if (pt === 'fcev') { h2 = s.h2; fuelKg = h2 * 18; }
   const wheelKg = wheelMass(b, s) + rim.kg * (k === 'moto' ? .3 : 1);
   const bodyKg = b.mass * (1 - (1 - mat.k) * (b.ms == null ? 1 : b.ms));
-  const mass = bodyKg + e.kg * nm + (b.misc == null ? 45 : b.misc) + tr.kg + dr.kg + (isEV ? (nm - 1) * 20 : 0) + battKg + fuelKg + wheelKg + br.kg + aero.kg + roof.kg + abs.kg;
+  const mass = bodyKg + e.kg * nm + (b.misc == null ? 45 : b.misc) + tr.kg + dr.kg + (isEV ? (nm - 1) * 20 : 0) + battKg + fuelKg + wheelKg + br.kg + aero.kg + roof.kg;
   /* грузоподъёмность: разрешённая масса минус снаряжённая; при расчёте груз взят на половину */
   const payload = b.gvw ? Math.max(0, b.gvw - mass) : 0;
   const mDyn = mass + (b.crew || 0) + (k === 'truck' ? payload * .5 : 0);
@@ -663,8 +662,7 @@ function compute(s) {
   const over = Math.max(0, hp / br.rec - 1), fade = Math.max(.72, 1 - over * .12);
   const aTire = .92 * grip * G * (1 + (aero.grip - 1) * .4);
   const aBr = br.a * fade * Math.pow(1500 / mDyn, .08) * 1.0;
-  const absK = abs.id === 'on' ? 1 : .89;
-  const a = Math.min(aTire, aBr) * absK;
+  const a = Math.min(aTire, aBr);
   const vb = Math.min(100, Math.max(30, Math.floor(vmax / 10) * 10)), vbm = vb / 3.6;
   const d100 = vbm * vbm / (2 * a), tb = vbm / a;
   const d200 = 55.56 * 55.56 / (2 * a) * 1.1;
@@ -679,18 +677,17 @@ function compute(s) {
       + clamp01((45 - d100) / 15) * 15 + clamp01((latG - .7) / .8) * 15;
   }
   let cls;
-  if (k === 'truck') cls = s.body === 'tractor' ? 'Магистральный тягач' : s.body === 'dump' ? 'Самосвал' : b.gvw <= 3500 ? 'Лёгкий коммерческий' : b.gvw <= 8000 ? 'Малотоннажный' : b.gvw <= 16000 ? 'Среднетоннажный' : 'Тяжёлый';
-  else if (k === 'moto') cls = moped ? 'Мопед' : s.body === 'scooter' ? 'Скутер' : s.body === 'enduro' ? 'Эндуро' : s.body === 'trike' ? 'Трицикл' : s.body === 'quad' ? 'Квадроцикл' : hp < 15 ? 'Лёгкий' : hp < 50 ? 'Городской' : hp < 120 ? 'Мощный' : 'Супербайк';
+  if (k === 'truck') cls = s.body === 'dump' ? 'Самосвал' : b.gvw <= 3500 ? 'Лёгкий коммерческий' : b.gvw <= 8000 ? 'Малотоннажный' : b.gvw <= 16000 ? 'Среднетоннажный' : 'Тяжёлый';
+  else if (k === 'moto') cls = moped ? 'Мопед' : s.body === 'scooter' ? 'Скутер' : s.body === 'enduro' ? 'Эндуро' : s.body === 'trike' ? 'Трицикл' : hp < 15 ? 'Лёгкий' : hp < 50 ? 'Городской' : hp < 120 ? 'Мощный' : 'Супербайк';
   else cls = score >= 88 ? 'Гиперкар' : score >= 76 ? 'Суперкар' : score >= 62 ? 'Спорт' : score >= 46 ? 'Хот-класс' : score >= 32 ? 'Бодрый' : 'Городской';
 
   const wBase = {car:14, truck:15, moto:10}[k], wPr = {car:22, truck:45, moto:5}[k];
   const price = (b.price + (b.ms == null ? mat.price : mat.price * b.ms) + e.price * nm + (isEV ? s.kwh * ch.price : 0) + (pt === 'phev' ? (s.pb - e.batt) * 15 : 0) + (pt === 'hev' ? (s.hb - 1.5) * 20 : 0)
-    + tr.price + dr.price + (s.wheel - wBase) * wPr + rim.price * (k === 'moto' ? .3 : 1) + tire.price + br.price + abs.price + aero.price + roof.price) * 1000;
+    + tr.price + dr.price + (s.wheel - wBase) * wPr + rim.price * (k === 'moto' ? .3 : 1) + tire.price + br.price + aero.price + roof.price) * 1000;
 
   const notes = [];
   if (battLimited) notes.push(['warn', 'Батарея ' + s.kwh + ' кВт·ч (' + ch.name + ') отдаёт меньше, чем просят моторы. Мощность ограничена до ' + Math.round(hp) + ' л.с. Возьмите батарею больше или другой тип.']);
   if (hp > br.rec) notes.push(['bad', 'Тормоза «' + br.name + '» рассчитаны на ' + br.rec + ' л.с., у вас ' + Math.round(hp) + '. Перегрев снизит эффективность торможения.']);
-  if (abs.id === 'off') notes.push([hp > 250 && k !== 'truck' ? 'bad' : 'warn', 'Без ABS при резком торможении колёса блокируются: путь длиннее на ' + Math.round((1 / absK - 1) * 100) + '%, и ' + (k === 'moto' ? 'мотоцикл легко сбросит водителя.' : 'машина хуже слушается руля.')]);
   if (capped) notes.push(['info', 'Скорость ограничена передачами: мотор мог бы разогнать до ' + Math.round(vFree) + ' км/ч, а ' + tr.name.toLowerCase() + ' даёт максимум ' + tr.cap + '.']);
   if (limited && moped) notes.push(['info', 'Это мопед: скорость ограничена 50 км/ч, иначе он перестанет считаться мопедом.']);
   else if (limited) notes.push(['info', 'Электронный ограничитель скорости: ' + Math.round(vlimit) + ' км/ч. Без него машина смогла бы ' + Math.round(vPhys) + ' км/ч.']);
@@ -706,10 +703,10 @@ function compute(s) {
     if (hp / (b.gvw / 1000) < 6) notes.push(['warn', 'Мощности мало для такой массы: на подъёмах с грузом будет тяжело.']);
     notes.push(['info', 'Разгон и расход посчитаны при загрузке кузова наполовину.']);
   }
-  if (k === 'moto' && !moped && hp > 150 && abs.id === 'on') notes.push(['info', 'Мотоцикл мощнее 150 л.с.: без опыта и защиты (шлем, экипировка) на нём опасно.']);
+  if (k === 'moto' && !moped && hp > 150) notes.push(['info', 'Мотоцикл мощнее 150 л.с.: без опыта и защиты (шлем, экипировка) на нём опасно.']);
   if (t100 === null) notes.push(['bad', 'Эта сборка не доезжает до ' + vref + ' км/ч. Нужен мощнее двигатель.']);
 
-  return {b, k, mat, e, tr, dr, tire, br, aero, roof, rim, abs, nm, mass, mDyn, payload, gvw:b.gvw || 0, hp, hpW, nmTot, vmax, vPhys, vlimit, limited, moped, vFree, capped, vref, vb, t100, t200, tau, cons, range, evRange,
+  return {b, k, mat, e, tr, dr, tire, br, aero, roof, rim, nm, mass, mDyn, payload, gvw:b.gvw || 0, hp, hpW, nmTot, vmax, vPhys, vlimit, limited, moped, vFree, capped, vref, vb, t100, t200, tau, cons, range, evRange,
     d100, tb, d200, latG, score, cls, price, notes, battKwh, battKg, h2, battLimited, r};
 }
 
@@ -735,13 +732,12 @@ function licence(c, s) {
   if (k === 'car') {
     cat = 'B'; title = 'Легковой автомобиль' + (b.seats > 8 ? '' : ', до 8 мест'); extra.push('Допустимая масса до 3,5 т, мест не больше 8 кроме водителя.');
   } else if (k === 'truck') {
-    if (b.id === 'tractor') { cat = 'CE'; title = 'Седельный тягач с полуприцепом'; extra.push('Без полуприцепа тягач водят по категории C. Состав тяжелее 750 кг требует CE.'); }
-    else if (b.gvw <= 3500) { cat = 'B'; title = 'Грузовой автомобиль до 3,5 т'; extra.push('Разрешённая масса ' + fmt(b.gvw / 1000, 1) + ' т: хватит обычной категории B.'); }
+    if (b.gvw <= 3500) { cat = 'B'; title = 'Грузовой автомобиль до 3,5 т'; extra.push('Разрешённая масса ' + fmt(b.gvw / 1000, 1) + ' т: хватит обычной категории B.'); }
     else if (b.gvw <= 7500) { cat = 'C1'; title = 'Грузовой автомобиль от 3,5 до 7,5 т'; extra.push('Разрешённая масса ' + fmt(b.gvw / 1000, 1) + ' т.'); }
     else { cat = 'C'; title = 'Грузовой автомобиль тяжелее 7,5 т'; extra.push('Разрешённая масса ' + fmt(b.gvw / 1000, 1) + ' т.'); }
   } else {
     age = 16;
-    if (b.id === 'trike' || b.id === 'quad') { cat = 'B1'; title = b.id === 'trike' ? 'Трицикл' : 'Квадроцикл'; extra.push('Категория B1 относится к трициклам и квадрициклам.'); if (b.id === 'quad') extra.push('Это для дорог общего пользования. Для езды вне дорог на квадроцикле нужны права тракториста-машиниста.'); }
+    if (b.id === 'trike') { cat = 'B1'; title = 'Трицикл'; extra.push('Категория B1 относится к трициклам и квадрициклам.'); }
     else if (c.moped) { cat = 'M'; title = 'Мопед и лёгкий скутер'; extra.push('До 50 см³ или до 4 кВт и скорость не выше 50 км/ч.'); }
     else if ((c.e.cc ? c.e.cc <= 125 : true) && c.e.hp * .7355 <= 11 && c.hp * .7355 <= 11) { cat = 'A1'; title = 'Лёгкий мотоцикл'; extra.push('До 125 см³ и мощностью до 11 кВт (около 15 л.с.).'); }
     else { cat = 'A'; title = 'Мотоцикл'; age = 18; extra.push('Двигатель больше 125 см³ или мощнее 11 кВт.'); }
@@ -759,6 +755,7 @@ const unitOf = pt => by(PT, pt).unit;
 const fmt = (n, d = 0) => n.toLocaleString('ru-RU', {minimumFractionDigits: d, maximumFractionDigits: d});
 const money = v => v >= 1e6 ? fmt(v / 1e6, 1) + ' млн ₽' : fmt(Math.round(v / 1000)) + ' тыс ₽';
 const rub = v => fmt(Math.round(v)) + ' ₽';
+
 /* ===== ОТРИСОВКА МАКЕТА (SVG, вид сбоку, перед справа) ===== */
 function shade(hex, p) {
   const n = parseInt(hex.slice(1), 16); let r = n >> 16, g = (n >> 8) & 255, b = n & 255;
@@ -1044,6 +1041,7 @@ function carSVG(s, o) {
   return o.parts ? {svg, parts} : svg;
 }
 
+
 /* ===== ГРУЗОВИКИ И МОТОЦИКЛЫ: макеты ===== */
 const TRK = {
   gaz:{cab:[336,464,36], cargo:{t:'flat', x:[22,332], top:92}, rear:[112], front:398},
@@ -1051,11 +1049,10 @@ const TRK = {
   lcv5:{cab:[346,470,32], cargo:{t:'flat', x:[14,342], top:80, hb:1}, rear:[106], front:404},
   truck10:{cab:[362,472,28], cargo:{t:'van', x:[10,358], top:22}, rear:[112], tandem:[76,140], front:414},
   dump:{cab:[362,472,30], cargo:{t:'dump', x:[10,358], top:56}, rear:[112], tandem:[76,140], front:414},
-  tractor:{cab:[388,474,26], cargo:{t:'semi', x:[8,382], top:20}, rear:[336], tandem:[290,0], front:436, trailer:[56,0]}
 };
 const truckR = s => 27 + (s.wheel - 16) * 1.5;
-const motoR = s => { const r = Math.min(40, 22 + (s.wheel - 10) * 1.9); return s.body === 'quad' ? r * 1.22 : r; };
-const motoX = (id, R) => { const wb = ({moped:4.7, scooter:4.8, naked:4.9, enduro:4.8, sport:4.5, cruiser:5.5, touring:5.2, trike:5.3, quad:4.6})[id] * R; return [250 - wb / 2, 250 + wb / 2]; };
+const motoR = s => { const r = Math.min(40, 22 + (s.wheel - 10) * 1.9); return r; };
+const motoX = (id, R) => { const wb = ({moped:4.7, scooter:4.8, naked:4.9, enduro:4.8, cruiser:5.5, touring:5.2, trike:5.3})[id] * R; return [250 - wb / 2, 250 + wb / 2]; };
 
 /* общие defs и фон */
 function vehHead(u, col, sh) {
@@ -1135,7 +1132,7 @@ function truckSVG(s, u, sh, c) {
   /* зеркало */
   o += `<path d="M${x1 - 38} ${f(top + H * .36)} L${x1 - 31} ${f(top + H * .36)}" stroke="#16181b" stroke-width="2"/><rect x="${x1 - 40}" y="${f(top + H * .3)}" width="8" height="21" rx="3" fill="#1b1e22" stroke="#000" stroke-width=".6"/>`;
   /* выхлопная труба у тяжёлых */
-  if (['truck10', 'dump', 'tractor'].includes(b.id) && c.pt !== 'bev') o += `<rect x="${x0 - 3}" y="${top - 6}" width="5" height="${H - 2}" rx="2.5" fill="#b4bcc4" stroke="#6c737a" stroke-width=".8"/>`;
+  if (['truck10', 'dump'].includes(b.id) && c.pt !== 'bev') o += `<rect x="${x0 - 3}" y="${top - 6}" width="5" height="${H - 2}" rx="2.5" fill="#b4bcc4" stroke="#6c737a" stroke-width=".8"/>`;
   /* крыша кабины */
   const mx = (x0 + x1 - 44) / 2;
   switch (s.roof) {
@@ -1151,7 +1148,7 @@ function truckSVG(s, u, sh, c) {
   }
   if (s.aero === 't_full') o += `<rect x="${g0 + 20}" y="${rail - 8}" width="${x1 - g0 - 60}" height="8" rx="2" fill="#0d0e10" opacity=".85"/>`;
   /* ---- детали реализма ---- */
-  const heavy = ['truck10', 'dump', 'tractor'].includes(b.id);
+  const heavy = ['truck10', 'dump'].includes(b.id);
   /* блик по стеклу и кромка крыши */
   o += `<path d="M${f(x0 + 22)} ${top + 10} L${f(x0 + 48)} ${top + 10} L${f(x0 + 30)} ${f(wy - 1)} L${f(x0 + 14)} ${f(wy - 1)} Z" fill="#fff" opacity=".12"/><path d="M${f(dx + 14)} ${top + 10} L${f(dx + 40)} ${top + 10} L${f(dx + 22)} ${f(wy - 1)} L${f(dx + 5)} ${f(wy - 1)} Z" fill="#fff" opacity=".14"/>`;
   o += `<path d="M${x0 + 8} ${top + .8} L${x1 - 46} ${top + .8}" stroke="#fff" stroke-opacity=".55" stroke-width="1.3" stroke-linecap="round"/>`;
@@ -1186,7 +1183,6 @@ function truckSVG(s, u, sh, c) {
 /* ---------- мотоциклы ---------- */
 const MOTO = {
   naked:  {rk:25, tk:[.50,.80,-1.98,-1.5], seat:[.20,.52,-1.58], tail:[.04,-1.68], eng:[.30,.66,-.18,-1.12], bar:[.74,-2.55], pipe:'under'},
-  sport:  {rk:24, tk:[.52,.80,-1.96,-1.52], seat:[.14,.48,-1.6], tail:[-.04,-1.86], eng:[.32,.66,-.18,-1.1], bar:[.8,-2.2], pipe:'belly', fair:3},
   cruiser:{rk:33, tk:[.46,.80,-1.82,-1.28], seat:[.22,.46,-1.1], tail:[.0,-1.3], eng:[.32,.66,-.2,-1.0], bar:[.64,-2.7], pipe:'drag', fender:1},
   touring:{rk:28, tk:[.48,.80,-1.98,-1.5], seat:[.14,.48,-1.58], tail:[-.02,-1.7], eng:[.32,.66,-.18,-1.12], bar:[.74,-2.55], pipe:'under', fair:2},
   enduro: {rk:28, tk:[.52,.80,-2.18,-1.72], seat:[.12,.52,-1.95], tail:[-.04,-2.05], eng:[.34,.66,-.28,-1.25], bar:[.76,-2.85], pipe:'high'},
@@ -1200,7 +1196,7 @@ function motoSVG(s, u, sh, c) {
   const L = (x1, y1, x2, y2, w, cl, extra) => `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${cl}" stroke-width="${w}" stroke-linecap="round"${extra || ''}/>`;
   const paint = (d, st) => `<path d="${d}" fill="url(#bg${u})" stroke="${st || dark}" stroke-width="1.1" stroke-linejoin="round"/><path d="${d}" fill="url(#gl${u})"/>`;
   const shine = d => P(d, 'none', '#fff', 1.4, ' opacity=".55"');
-  const fairLvl = Math.max({sport:3, touring:2}[id] || 0, {m_wind:1, m_half:2, m_full:3, m_race:4}[s.aero] || 0);
+  const fairLvl = Math.max({touring:2}[id] || 0, {m_wind:1, m_half:2, m_full:3}[s.aero] || 0);
   let o = '', wheels = [rx, fx];
   const scooter = id === 'scooter' || id === 'moped';
   const stroke = R * .16;
@@ -1233,26 +1229,15 @@ function motoSVG(s, u, sh, c) {
     o += P(`M${f(rx - R * .9)} ${f(cy - R * .35)} Q${f(rx - R * .1)} ${f(cy - R * 1.34)} ${f(rx + R * .88)} ${f(cy - R * .36)}`, 'none', col, R * .15);
     return {body:o, wheels, R, cy, rx, fx, hx:hxs, hy:hys + R * .6, extraWheel:null};
   }
-  if (id === 'quad') {
-    o += `<rect x="${X(.2)}" y="${Y(-.95)}" width="${f(W * .46)}" height="${f(R * .8)}" rx="${f(R * .3)}" fill="#3a4046" stroke="#14161a"/><path d="M${X(.1)} ${Y(-.2)} H${X(.9)}" stroke="#1d2024" stroke-width="${f(R * .3)}" stroke-linecap="round"/>`;
-    o += paint(`M${f(rx - R * 1.15)} ${f(cy - R * .45)} Q${f(rx - R * .8)} ${f(cy - R * 1.6)} ${f(rx + R * .1)} ${f(cy - R * 1.55)} L${f(rx + R * 1.3)} ${f(cy - R * 1.52)} L${f(rx + R * 1.5)} ${f(cy - R * .6)} L${f(rx + R * 1.1)} ${f(cy - R * .4)} Q${f(rx)} ${f(cy - R * .5)} ${f(rx - R * 1.15)} ${f(cy - R * .45)} Z`);
-    o += P(`M${f(rx + R * .2)} ${f(cy - R * 1.55)} C${f(rx + R * .5)} ${f(cy - R * 1.95)} ${f(rx + R * 2.6)} ${f(cy - R * 1.95)} ${f(rx + R * 2.9)} ${f(cy - R * 1.55)} Z`, '#15171a', '#000', .8);
-    o += paint(`M${X(.52)} ${Y(-1.5)} C${X(.56)} ${Y(-2.1)} ${X(.72)} ${Y(-2.15)} ${X(.78)} ${Y(-1.7)} L${X(.8)} ${Y(-1.4)} Z`);
-    o += paint(`M${f(fx - R * 1.4)} ${f(cy - R * 1.2)} Q${f(fx - R * .4)} ${f(cy - R * 1.85)} ${f(fx + R * 1.1)} ${f(cy - R * .75)} L${f(fx + R * 1.25)} ${f(cy - R * .3)} L${f(fx + R * .65)} ${f(cy - R * .3)} Q${f(fx - R * .4)} ${f(cy - R * .95)} ${f(fx - R * 1.3)} ${f(cy - R * .9)} Z`);
-    o += `<path d="M${f(fx + R * .45)} ${f(cy - R * .95)} l${f(R * .55)} ${f(R * .1)} l${f(-R * .05)} ${f(R * .28)} l${f(-R * .5)} ${f(-R * .08)} Z" fill="url(#hl${u})" stroke="#0b0c0d"/>`;
-    o += L(fx - R * .8, cy - R * 1.8, fx - R * .35, cy - R * 2.5, 4, '#1b1e22') + L(fx - R * .6, cy - R * 2.46, fx - R * 1.5, cy - R * 2.3, 3.4, '#15171a');
-    o += L(fx + R * 1.2, cy - R * .5, fx + R * 1.2, cy + R * .1, 3.4, '#9aa1a8') + L(fx + R * 1.2, cy - R * .5, fx + R * .6, cy - R * .4, 3.4, '#9aa1a8');
-    return {body:o, wheels, R, cy, rx, fx, hx:fx - R * .8, hy:cy - R * 1.6, extraWheel:null};
-  }
   /* ===== обычные мотоциклы и трицикл ===== */
   const M = MOTO[id], rk = M.rk * Math.PI / 180, Lf = 2.35 * R, hx = fx - Lf * Math.sin(rk), hy = cy - Lf * Math.cos(rk);
-  const cr = id === 'cruiser' || id === 'trike', en = id === 'enduro', sp = id === 'sport';
+  const cr = id === 'cruiser' || id === 'trike', en = id === 'enduro';
   const pvx = n(.26), pvy = m(-.42);
   /* маятник и амортизатор */
   o += L(rx, cy, pvx, pvy, R * (cr ? .26 : .22), '#262a2e') + L(rx, cy, pvx, pvy, R * .08, '#4a5057');
   o += L(n(.17), m(-1.28), n(.08), m(-.5), R * .15, '#c5232b') + L(n(.17), m(-1.28), n(.08), m(-.5), R * .15, '#d8dde1', ' stroke-dasharray="1.4 1.8"');
   /* рама */
-  const frame = (en || sp) ? '#8d949b' : '#2d3237';
+  const frame = en ? '#8d949b' : '#2d3237';
   o += L(hx, hy + R * .1, pvx + R * .05, pvy, R * .2, frame) + L(hx - R * .1, hy + R * .2, n(.3), m(-1.4), R * .14, frame);
   /* двигатель */
   const [e0, e1, ey0, ey1] = M.eng;
@@ -1291,7 +1276,7 @@ function motoSVG(s, u, sh, c) {
     o += P(`M${X(s1)} ${Y(sy - .1)} C${X(s1 - .08)} ${Y(sy + .12)} ${X(s0 + .12)} ${Y(sy + .1)} ${X(s0)} ${Y(sy - .22)} L${X(s0 - .02)} ${Y(sy + .08)} C${X(s0 + .1)} ${Y(sy + .22)} ${X(s1 - .06)} ${Y(sy + .2)} ${X(s1)} ${Y(sy + .12)} Z`, '#17191c', '#000', 1);
   } else {
     o += P(`M${X(s1)} ${Y(sy)} C${X(s1 - .1)} ${Y(sy - .05)} ${X(s0 + .2)} ${Y(sy - .02)} ${X(s0)} ${Y(sy - .06)} L${X(s0 - .02)} ${Y(sy + .14)} C${X(s0 + .2)} ${Y(sy + .2)} ${X(s1 - .06)} ${Y(sy + .18)} ${X(s1 + .02)} ${Y(sy + .14)} Z`, '#17191c', '#000', 1);
-    o += paint(`M${X(s0 + .04)} ${Y(sy - .06)} L${X(tx + .02)} ${Y(tyy - (sp ? .02 : .0))} C${X(tx - .04)} ${Y(tyy + .02)} ${X(tx - .05)} ${Y(tyy + .22)} ${X(tx)} ${Y(tyy + .36)} L${X(s0 + .08)} ${Y(sy + .3)} Z`);
+    o += paint(`M${X(s0 + .04)} ${Y(sy - .06)} L${X(tx + .02)} ${Y(tyy - .0)} C${X(tx - .04)} ${Y(tyy + .02)} ${X(tx - .05)} ${Y(tyy + .22)} ${X(tx)} ${Y(tyy + .36)} L${X(s0 + .08)} ${Y(sy + .3)} Z`);
     o += `<rect x="${f(n(tx) - 3)}" y="${Y(tyy + .06)}" width="5" height="${f(R * .22)}" rx="2" fill="#d02a33"/>`;
     o += P(`M${X(s0 + .2)} ${Y(sy + .02)} L${X(tx + .06)} ${Y(tyy + .1)}`, 'none', '#fff', 1, ' opacity=".4"');
   }
@@ -1319,7 +1304,6 @@ function motoSVG(s, u, sh, c) {
     o += `<path d="M${f(hx + R * .95)} ${f(hy + R * .3)} L${f(hx + R * .7)} ${f(hy + R * .62)} L${f(hx + R * .2)} ${f(hy + R * .5)} L${f(hx + R * .4)} ${f(hy + R * .15)} Z" fill="url(#hl${u})" stroke="#0b0c0d" stroke-width="1.1"/>`;
     o += P(`M${f(hx - R * 2.3)} ${f(hy + R * 1.2)} L${f(hx - R * .7)} ${f(hy + R * .7)}`, 'none', '#fff', 1.2, ' opacity=".4"');
   }
-  if (fairLvl >= 4) o += `<path d="M${f(rx - R * .6)} ${f(hy - R * .9)} L${f(rx + R * 1.0)} ${f(hy - R * 1.2)} L${f(rx + R * 1.0)} ${f(hy - R * 1.0)} L${f(rx - R * .6)} ${f(hy - R * .7)} Z" fill="#0d0e10"/>`;
   /* кофры */
   const top = s.roof;
   if (top === 'mt_top' || top === 'mt_full') o += `<rect x="${f(rx - R * .8)}" y="${f(cy - R * 2.5)}" width="${f(R * 1.6)}" height="${f(R * .95)}" rx="6" fill="#2b2f34" stroke="#0d0e10" stroke-width="1.1"/><path d="M${f(rx - R * .6)} ${f(cy - R * 2.3)} H${f(rx + R * .5)}" stroke="#fff" stroke-opacity=".28" stroke-width="1.2"/><rect x="${f(rx - R * .8)}" y="${f(cy - R * 1.8)}" width="${f(R * 1.6)}" height="4" fill="${col}" opacity=".85"/>`;
@@ -1383,6 +1367,7 @@ function vehXray(s, c, r) {
 }
 
 const wheelR = s => { const k = kindOf(s); return k === 'truck' ? truckR(s) : k === 'moto' ? motoR(s) : 26 + (s.wheel - 14) * .9; };
+
 /* ===== ИНТЕРФЕЙС ===== */
 const $ = id => document.getElementById(id);
 const esc = t => String(t).replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
@@ -1398,7 +1383,7 @@ const STEP_NAMES = {
 const stepNames = () => STEP_NAMES[kindOf(S)];
 const NSEL = 9, SUM = 9, ENGSTEP = 3;
 function defaultState() {
-  const s = {body:'sedan', mat:'steel', color:'#3A4046', roof:'none', pt:'ice', eng:'', tr:'a8', drive:'rwd', wheel:18, rim:'cast10', rimc:'silver', tire:'allr', brake:'vent', abs:'on', aero:'std', kwh:75, chem:'nmc'};
+  const s = {body:'sedan', mat:'steel', color:'#3A4046', roof:'none', pt:'ice', eng:'', tr:'a8', drive:'rwd', wheel:18, rim:'cast10', rimc:'silver', tire:'allr', brake:'vent', aero:'std', kwh:75, chem:'nmc'};
   s.eng = ENG.find(e => e.name === '2.0 R4 турбо').id;
   return fix(s);
 }
@@ -1406,7 +1391,7 @@ let S = defaultState();
 
 function loadFavs() { try { const v = JSON.parse(localStorage.getItem(FAV_KEY)); if (Array.isArray(v)) return v; } catch (e) {} return memFavs; }
 function saveFavs(a) { memFavs = a; try { localStorage.setItem(FAV_KEY, JSON.stringify(a)); } catch (e) {} }
-const cfgKey = s => { const t = fix(Object.assign({}, s)); return JSON.stringify([t.body, t.mat, t.color, t.roof, t.pt, t.eng, t.tr, t.drive, t.wheel, t.rim, t.rimc, t.tire, t.brake, t.abs, t.aero, t.pt === 'bev' ? [t.kwh, t.chem] : t.pt === 'gas' ? t.gasv : t.pt === 'fcev' ? t.h2 : [t.tank, t.pt === 'phev' ? t.pb : t.pt === 'hev' ? t.hb : 0]]); };
+const cfgKey = s => { const t = fix(Object.assign({}, s)); return JSON.stringify([t.body, t.mat, t.color, t.roof, t.pt, t.eng, t.tr, t.drive, t.wheel, t.rim, t.rimc, t.tire, t.brake, t.aero, t.pt === 'bev' ? [t.kwh, t.chem] : t.pt === 'gas' ? t.gasv : t.pt === 'fcev' ? t.h2 : [t.tank, t.pt === 'phev' ? t.pb : t.pt === 'hev' ? t.hb : 0]]); };
 function autoName(s, c) { return c.b.name + ' · ' + c.e.name + ' · ' + Math.round(c.hp) + ' л.с.'; }
 function snap(s, c) { return {hp:Math.round(c.hp), t100:c.t100, vmax:Math.round(c.vmax), vref:c.vref, price:c.price, mass:Math.round(c.mass), cons:c.cons, unit:unitOf(s.pt), cls:c.cls}; }
 
@@ -1495,11 +1480,13 @@ function energyTile(c) {
 function renderTax(c) {
   const t = taxCalc(c, S), br = t.R.br, rt = x => fmt(x, x % 1 ? 1 : 0) + ' ₽';
   const rows = br.map((b, i) => `<tr class="${i === t.i ? 'on' : 'off'}"><td>${taxLabel(i, br)}</td><td class="n">${rt(b[1])}</td><td class="n">${i === t.i ? (t.free ? '0 ₽' : rub(t.base * t.coef)) : '—'}</td></tr>`).join('');
-  let sum;
-  if (t.free) sum = `<b>0 ₽ в год</b><span>Электромобили в Москве освобождены от налога.</span>`;
-  else sum = `<b>${rub(t.total)} в год</b><span>${fmt(t.hp)} л.с. × ${rt(t.rate)} за 1 л.с. = ${rub(t.base)}</span>` + (t.coef > 1 ? `<span>Повышающий коэффициент ${t.coef}: для легковых автомобилей дороже 10 млн ₽, которые есть в перечне Минпромторга.</span>` : '');
-  const extra = S.pt === 'hev' || S.pt === 'phev' ? 'У гибридов налог считают по правилам ОТТС. Здесь взята суммарная мощность системы.' : S.pt === 'fcev' ? 'Водородные автомобили считаются по мощности. Льготу уточняйте в своём регионе.' : '';
-  $('taxBox').innerHTML = `<div class="taxwrap"><table class="taxtab"><thead><tr><th>Мощность, л.с.</th><th class="n">Ставка за 1 л.с.</th><th class="n">Налог за год</th></tr></thead><tbody>${rows}</tbody></table></div><p class="taxsum">${sum}<small>${t.R.label}. ${TAX.moscow.note} ${extra}</small></p>`;
+  const fact = (k, v) => `<div><span>${k}</span><b>${v}</b></div>`;
+  let head, facts;
+  if (t.free) { head = '0 ₽'; facts = fact('Мощность', fmt(t.hp) + ' л.с.') + fact('Льгота', 'электромобили в Москве не платят'); }
+  else { head = rub(t.total); facts = fact('Мощность', fmt(t.hp) + ' л.с.') + fact('Ставка', rt(t.rate) + ' за 1 л.с.') + fact('Расчёт', rub(t.base)) + (t.coef > 1 ? fact('Коэффициент', '× ' + t.coef) : ''); }
+  const extra = S.pt === 'hev' || S.pt === 'phev' ? '<small>У гибридов взята суммарная мощность системы.</small>' : '';
+  const open = !!U.taxMore;
+  $('taxBox').innerHTML = `<div class="taxcard"><div class="taxbig"><b>${head}</b><span>в год</span></div><div class="taxfacts">${facts}</div></div>${extra}<button type="button" class="taxmore" data-act="taxmore" aria-expanded="${open}">${open ? 'Скрыть ставки' : 'Расширенно: все ставки'}</button>` + (open ? `<div class="taxwrap"><table class="taxtab"><thead><tr><th>Мощность, л.с.</th><th class="n">Ставка за 1 л.с.</th><th class="n">Налог за год</th></tr></thead><tbody>${rows}</tbody></table></div>` : '');
 }
 function renderLicence(c) {
   const l = licence(c, S), pills = c.k === 'moto' ? '' : `<div class="licpills"><span class="${l.tx.mt ? 'on' : ''}">${l.cat} · механика (МКПП)</span><span class="${l.tx.mt ? '' : 'on'}">${l.cat} · автомат (АКПП)</span></div>`;
@@ -1520,7 +1507,7 @@ function renderStats(c) {
     tile('Макс. скорость', fmt(c.vmax) + '<small> км/ч</small>', c.limited ? 'ограничитель ' + fmt(c.vlimit) : c.capped ? 'ограничена передачами' : 'по мощности и аэродинамике', c.vmax / (k === 'truck' ? 150 : 430)),
     tile('Расход', fmt(c.cons, pt === 'fcev' ? 2 : 1) + '<small> ' + u.replace('/100 км', '') + '/100</small>', pt === 'bev' ? 'электричество' : pt === 'fcev' ? 'водород' : pt === 'gas' ? 'метан' : pt === 'diesel' ? 'дизель' : 'бензин', 1 - c.cons / consRef),
     tile('Запас хода', fmt(c.range) + '<small> км</small>', c.evRange ? '+ ' + fmt(c.evRange) + ' км на электротяге' : pt === 'bev' ? 'батарея ' + fmt(c.battKwh, c.battKwh % 1 ? 1 : 0) + ' кВт·ч' : 'на полном запасе', c.range / 1000),
-    tile('Торможение ' + c.vb + '→0', fmt(c.d100, 1) + '<small> м</small>', (c.abs.id === 'on' ? 'с ABS' : 'без ABS') + ' · ' + fmt(c.tb, 1) + ' с', 1 - (c.d100 - 29) / 50),
+    tile('Торможение ' + c.vb + '→0', fmt(c.d100, 1) + '<small> м</small>', fmt(c.tb, 1) + ' с до остановки', 1 - (c.d100 - 29) / 50),
     energyTile(c),
     tile('Налог в год', t.free ? '0<small> ₽</small>' : fmt(t.total) + '<small> ₽</small>', t.free ? 'электро: освобождён' : 'ставка ' + fmt(t.rate, t.rate % 1 ? 1 : 0) + ' ₽ за л.с.', t.free ? 0 : 1 - t.total / 250000)
   );
@@ -1537,7 +1524,7 @@ function renderStage() {
     car.style.setProperty('--spin', spin.toFixed(2) + 's'); car.style.setProperty('--road', (spin * 110 / (2 * Math.PI * Rw)).toFixed(3) + 's'); syncGo(); }
   $('legend').hidden = !U.xray;
   const L = {eng:'--c-eng', batt:'--c-batt', fuel:'--c-fuel', h2:'--c-h2'};
-  $('legend').innerHTML = r.parts.map(p => { const [k, t] = p.split(':'); return `<li><i style="background:var(${L[k]})"></i>${t}</li>`; }).join('') + '<li><i class="dash"></i>Ведущие колёса</li>';
+  $('legend').innerHTML = r.parts.map(p => { const [k, t] = p.split(':'); return `<li><i style="background:var(${L[k]})"></i>${t}</li>`; }).join('') + '<li><i class="dash"></i>Ведущие колёса</li><li class="lg-note"><b>ДВС</b> — двигатель внутреннего сгорания</li><li class="lg-note"><b>КП</b> — коробка передач: меняет обороты и момент двигателя под скорость</li><li class="lg-note"><b>АКБ</b> — аккумуляторная батарея</li>';
   $('xrayBtn').setAttribute('aria-pressed', U.xray);
   $('carName').textContent = c.b.name + ' · ' + c.e.name;
   $('carSub').textContent = by(PT, S.pt).name + ' · ' + c.tr.name + ' · ' + c.dr.name + ' · ' + S.wheel + '″';
@@ -1591,7 +1578,6 @@ function renderOptions() {
   $('rimName').textContent = fin.name + ', ' + by(RIM, S.rim).name.toLowerCase();
   chips($('o-tire'), kn(TIRE).map(t => ({id:t.id, label:t.name, sub:t.sub, block:tireBlock(t, S)})), S.tire, 'tire');
   chips($('o-brake'), kn(BRAKE).map(b => ({id:b.id, label:b.name, sub:b.sub})), S.brake, 'brake');
-  chips($('o-abs'), ABS.map(a => ({id:a.id, label:a.name, sub:a.sub})), S.abs, 'abs');
   chips($('o-aero'), kn(AERO).map(a => ({id:a.id, label:a.name, sub:a.sub})), S.aero, 'aero');
   const e = ENGBY[S.eng]; $('engSel').textContent = e.name;
   $('motorNote').hidden = pt !== 'bev' || k === 'moto';
@@ -1634,7 +1620,7 @@ function renderSummary() {
     [4, 'Передача', c.tr.name],
     [5, stepNames()[5], c.dr.name],
     [6, 'Колёса и диски', S.wheel + '″, ' + c.rim.name.toLowerCase() + ' (' + by(RIMC, S.rimc).name.toLowerCase() + '), шины: ' + c.tire.name.toLowerCase()],
-    [7, 'Тормоза', c.br.name + ', ' + c.abs.name.toLowerCase()],
+    [7, 'Тормоза', c.br.name],
     [8, stepNames()[8], c.aero.name],
     [4, 'Категория прав', licence(c, S).cat + (c.k === 'moto' ? '' : licence(c, S).tx.mt ? ', механика' : ', автомат')]];
   $('sumList').innerHTML = rows.map(r => `<div><dt>${r[1]}</dt><dd>${/^</.test(r[2]) ? r[2] : esc(r[2])}</dd><button type="button" data-act="goto" data-v="${r[0]}">Изменить</button></div>`).join('');
@@ -1675,7 +1661,7 @@ function goStep(n) {
 }
 function randomBuild() {
   const pick = a => a[Math.floor(Math.random() * a.length)];
-  const s = fix({body:pick(BODY).id, mat:'steel', color:pick(COLORS)[1], roof:'none', pt:'', eng:'', tr:'', drive:'', wheel:null, rim:'cast10', rimc:pick(RIMC).id, tire:'', brake:'', abs:pick(ABS).id, aero:'std', kwh:null, chem:pick(CHEM).id, tank:null, gasv:null, h2:null, pb:null, hb:pick(HBS)});
+  const s = fix({body:pick(BODY).id, mat:'steel', color:pick(COLORS)[1], roof:'none', pt:'', eng:'', tr:'', drive:'', wheel:null, rim:'cast10', rimc:pick(RIMC).id, tire:'', brake:'', aero:'std', kwh:null, chem:pick(CHEM).id, tank:null, gasv:null, h2:null, pb:null, hb:pick(HBS)});
   const kn = a => ofKind(a, s);
   s.mat = pick(kn(MAT)).id; s.pt = pick(ptsFor(s)).id; s.eng = ''; fix(s);
   const engs = engsFor(s).filter(e => !engBlock(e, s)); s.eng = pick(engs).id; s.pb = null; s.tr = ''; fix(s);
@@ -1709,6 +1695,7 @@ document.addEventListener('click', ev => {
     S[k] = v; if (k === 'pt' || k === 'body') U.focusSel = true; S = fix(S); render();
   } else if (act === 'view') { U.view = el.dataset.v; render(); scrollEngToSel(); window.scrollTo(0, 0); }
   else if (act === 'xray') { U.xray = !U.xray; renderStage(); }
+  else if (act === 'taxmore') { U.taxMore = !U.taxMore; renderTax(compute(S)); }
   else if (act === 'go') { U.go = !U.go; syncGo(); }
   else if (act === 'random') { S = randomBuild(); for (let i = 0; i < NSEL; i++) U.done.add(i); U.focusSel = true; render(); scrollEngToSel(); }
   else if (act === 'reset') { S = defaultState(); U.done.clear(); U.step = 0; U.focusSel = true; render(); }
@@ -1732,3 +1719,4 @@ $('engSearch').addEventListener('input', e => { U.q = e.target.value; renderEngi
 $('engSort').addEventListener('change', e => { U.sort = e.target.value; renderEngines(); });
 $('favSort').addEventListener('change', e => { U.favSort = e.target.value; renderFavs(); });
 U.focusSel = true; render();
+

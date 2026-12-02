@@ -188,6 +188,17 @@ button{cursor:pointer}
 .taxtab tr.on td{background:var(--accent-soft);font-weight:600}
 .taxtab tr.off td{color:var(--muted)}
 .taxwrap{overflow-x:auto}
+.taxcard{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.taxbig{display:flex;align-items:baseline;gap:8px}
+.taxbig b{font:700 28px/1.1 var(--f-head);letter-spacing:.02em}
+.taxbig span{color:var(--muted);font-size:13px}
+.taxfacts{display:flex;flex-wrap:wrap;gap:8px 18px;min-width:0}
+.taxfacts div{display:flex;flex-direction:column;gap:1px;font-size:12px;color:var(--muted)}
+.taxfacts b{font:600 14px var(--f-num);color:var(--ink)}
+.taxmore{margin:10px 0;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:500 13px var(--f-body);cursor:pointer}
+.taxmore:hover{border-color:var(--accent)}
+.legend .lg-note{flex-basis:100%}
+.legend .lg-note b{color:var(--ink)}
 .taxsum{margin:10px 0 0;display:flex;flex-direction:column;gap:4px;font-size:13.5px}
 .taxsum b{font:700 24px/1.1 var(--f-head);letter-spacing:.02em}
 .taxsum small{color:var(--muted);font-size:12px}
